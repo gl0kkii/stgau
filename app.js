@@ -55,7 +55,7 @@ slides.forEach((s,i)=>{
  s.inert=true;
  const b=document.createElement('button');
  b.textContent=num(i+1)+'  '+s.dataset.title;
- b.style.setProperty('--preview',`url("assets/preview/${num(i+1)}.jpg?v=3")`);
+ b.style.setProperty('--preview',`url("assets/preview/${num(i+1)}.jpg?v=4")`);
  b.onclick=()=>go(i);
  $('#thumbs').append(b);
 });
