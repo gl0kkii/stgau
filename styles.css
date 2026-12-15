@@ -86,7 +86,8 @@ h1 .sky{width:max-content;padding-right:.15em}
 .hub svg{display:block;width:100px;height:100px;margin:auto auto 18px;filter:drop-shadow(0 9px 36px #007aff8c)}
 .roles button{position:absolute;text-align:left;width:510px;left:144px;top:494px;color:var(--secondary);font-size:32px;transition:opacity .25s,transform .25s}
 .roles strong{display:block;font-size:45px;color:var(--white);margin-bottom:20px}
-.roles button:nth-child(2){left:1310px}
+.roles button:nth-child(2){left:1310px;top:468px}
+.roles button:nth-child(3){left:1310px;top:788px}
 .edge{transition:opacity .3s}
 .partners.engaged .edge:not(.selected),.partners.engaged button:not(.selected){opacity:.42}
 .roles .selected strong{color:var(--cyan)}
@@ -150,7 +151,7 @@ h1 .sky{width:max-content;padding-right:.15em}
 .dates article:nth-child(2){top:709px}
 .dates article:nth-child(3){top:315px}
 .dates article:nth-child(4){top:588px}
-.dates article:nth-child(5){top:232px}
+.dates article:nth-child(5){top:187px}
 .dates h3{font-size:42px}
 .dates p{font-size:31px;margin-top:16px}
 .timeline .note{left:137px;top:319px}
