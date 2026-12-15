@@ -86,8 +86,7 @@ h1 .sky{width:max-content;padding-right:.15em}
 .hub svg{display:block;width:100px;height:100px;margin:auto auto 18px;filter:drop-shadow(0 9px 36px #007aff8c)}
 .roles button{position:absolute;text-align:left;width:510px;left:144px;top:494px;color:var(--secondary);font-size:32px;transition:opacity .25s,transform .25s}
 .roles strong{display:block;font-size:45px;color:var(--white);margin-bottom:20px}
-.roles button:nth-child(2){left:1310px;top:468px}
-.roles button:nth-child(3){left:1310px;top:788px}
+.roles button:nth-child(2){left:1310px}
 .edge{transition:opacity .3s}
 .partners.engaged .edge:not(.selected),.partners.engaged button:not(.selected){opacity:.42}
 .roles .selected strong{color:var(--cyan)}

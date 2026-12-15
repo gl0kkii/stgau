@@ -60,7 +60,7 @@ const pipeline=()=>path('M0 523H1920','route',200,1250)+
 const people=()=>`
  ${ring(960,600,243)}${ring(960,600,218)}${ring(960,600,192)}
  <circle cx="960" cy="600" r="217" stroke="#5fc4ff" stroke-opacity=".55" fill="none" stroke-width="9" stroke-dasharray="1 13.2"/>
- ${['M768 600H700Q670 600 655 576L600 484Q587 460 559 460H151','M1152 600H1210Q1240 600 1254 574L1307 464Q1321 440 1347 440H1767','M1152 600H1210Q1240 600 1254 626L1307 734Q1321 760 1347 760H1767'].map((d,i)=>`<g class="edge">${path(d,'route',i*180,850)}${node(i?1767:151,[460,440,760][i],700+i*180,8)}</g>`).join('')}`;
+ ${['M768 600H700Q670 600 655 576L600 484Q587 460 559 460H151','M1152 600H1220Q1250 600 1265 576L1320 484Q1333 460 1361 460H1769'].map((d,i)=>`<g class="edge">${path(d,'route',i*180,850)}${node(i?1769:151,460,700+i*180,8)}</g>`).join('')}`;
 const tasks=()=>path('M0 912H735Q810 912 810 837V232','route',180,1220)+
  repeat(4,i=>`<g class="stop" style="--at:${i*225+200}ms"><circle cx="810" cy="${232+205*i}" r="41" fill="#091627" stroke="#288fff" stroke-width="3"/><text x="810" y="${243+205*i}" font-weight="580" font-size="31" text-anchor="middle" fill="#fff">0${i+1}</text></g>`);
 const road=()=>`<g class="track">${path('M-200 742H308Q340 742 360 720L435 637Q455 615 487 615H977Q1010 615 1030 593L1098 517Q1118 495 1150 495H2150','route',90,1560)}
