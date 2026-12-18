@@ -33,75 +33,30 @@ const plate=(x,y,w,active=false,h=14)=>`<g transform="translate(${x} ${y}) scale
  <path d="M-182 0 0-82 182 0 0 82Z" fill="none" stroke="#92dfff" opacity=".42"/>
  </g>`;
 const heroPath='M852 878 1085 707Q1106 692 1133 703L1299 772Q1326 783 1347 767L1565 607Q1587 591 1561 580L1420 522Q1393 511 1414 496L1527 413';
-const heroArt=()=>`
- <g class="trail">${path(heroPath,'route',230,1450)}</g>
- ${node(852,878,160,20)}
- <g class="target">
- <ellipse cx="1527" cy="413" rx="78" ry="40" fill="#007aff" fill-opacity=".26" stroke="#5ec7ff" stroke-width="2"/>
- <ellipse class="pulse" cx="1527" cy="413" rx="66" ry="33" stroke="#67dcff" fill="none" stroke-width="5"/>
- <ellipse cx="1527" cy="413" rx="37" ry="19" fill="#0487ff" stroke="white" stroke-width="4"/>
- <g class="pin">${use('pin',1457,221,140,177)}</g>
- </g>`;
-const maze=()=>[
- 'M1040 817v-88q0-24 24-24h95q25 0 25-25V475q0-25 25-25h196q25 0 25-25V245h323',
- 'M1184 620h359q25 0 25 25v168q0 25 25 25h150V436h-98V350h-215',
- 'M1324 620v163h122V497h124v-80h-256V252h-130v98H998',
- 'M1568 712h-58V544h170v-95h-67V213h-79',
- 'M1184 536h-100v-96h-65v179h87v181h166v80h195'
- ].map((d,i)=>path(d,'route branch',120*i,1450)).join('')+
- [[1040,817],[1743,838],[1184,350],[1613,245],[1446,620]].map(([x,y],i)=>`<g class="question" style="--at:${700+i*130}ms"><circle cx="${x}" cy="${y}" r="32" fill="#10284b" stroke="#369fff" stroke-width="2"/><text x="${x}" y="${y+13}" font-size="39" font-weight="600" fill="white" text-anchor="middle">?</text></g>`).join('');
-const stageIcon=(x,name,i)=>`<g class="piece" style="--at:${260*i}ms">
- ${plate(x,540,370)}${plate(x,503,370,true)}
- <g transform="translate(${x-86},330) skewY(-12)">
- <rect width="172" height="155" rx="25" fill="#0f223f" stroke="#73b9ff" stroke-width="3"/>
- <svg x="38" y="28" width="96" height="96" viewBox="0 0 28 28" fill="none" stroke="#eaf7ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg></g></g>`;
-const pipeline=()=>path('M0 523H1920','route',200,1250)+
- repeat(2,i=>`<g class="flow" transform="translate(${673+565*i} 523)">${path('M-16 -19 4 0-16 19M5-19 25 0 5 19','chevrons',450+i*300,500)}</g>`)+['database','search','check'].map((name,i)=>stageIcon(395+i*565,name,i)).join('');
-const people=()=>`
- ${ring(960,600,243)}${ring(960,600,218)}${ring(960,600,192)}
- <circle cx="960" cy="600" r="217" stroke="#5fc4ff" stroke-opacity=".55" fill="none" stroke-width="9" stroke-dasharray="1 13.2"/>
- ${['M768 600H700Q670 600 655 576L600 484Q587 460 559 460H151','M1152 600H1210Q1240 600 1254 574L1307 464Q1321 440 1347 440H1767','M1152 600H1210Q1240 600 1254 626L1307 734Q1321 760 1347 760H1767'].map((d,i)=>`<g class="edge">${path(d,'route',i*180,850)}${node(i?1767:151,[460,440,760][i],700+i*180,8)}</g>`).join('')}`;
-const tasks=()=>path('M0 912H735Q810 912 810 837V232','route',180,1220)+
- repeat(4,i=>`<g class="stop" style="--at:${i*225+200}ms"><circle cx="810" cy="${232+205*i}" r="41" fill="#091627" stroke="#288fff" stroke-width="3"/><text x="810" y="${243+205*i}" font-weight="580" font-size="31" text-anchor="middle" fill="#fff">0${i+1}</text></g>`);
-const road=()=>`<g class="track">${path('M-200 742H308Q340 742 360 720L435 637Q455 615 487 615H977Q1010 615 1030 593L1098 517Q1118 495 1150 495H2150','route',90,1560)}
- ${[742,615,615,495,495].map((y,i)=>{
- const x=150+i*342;
- return path(`M${x} ${y}v${i%2?70:-65}`,'stem',350+240*i,420)+node(x,y,300+240*i,15)
- }).join('')}</g>`;
-const network=()=>['M960 526 737 425Q706 411 673 411H148','M960 673 737 774Q706 788 673 788H148','M960 526 1183 425Q1214 411 1247 411H1772','M960 673 1183 774Q1214 788 1247 788H1772'].map((d,i)=>path(d,'route',250+i*125,900)+node(i<2?148:1772,i%2?788:411,900+i*120,9)).join('')+
- repeat(4,i=>`<g class="piece" style="--at:${i*130}ms">${plate(960,706-i*76,470,i===2,25)}</g>`)+
- `<g transform="translate(960 478) scale(1 .46) rotate(45)" class="piece" style="--at:570ms">${use('mark',-90,-90,180)}</g>`;
 const floors=()=>`<g class="levels">
  ${repeat(6,k=>{
  const i=[0,1,2,4,5,3][k];
  const y=715-i*88;
  return `<g class="level floor${i+1}" style="--at:${75*i}ms">
  ${plate(1495,y,520,i===3)}
- <text x="1810" y="${y+10}" fill="${i===3?'#70daff':'#9eacbf'}" text-anchor="middle" font-size="${i===3?42:25}" font-weight="600">${i+1}</text>
+ <text x="1810" y="${y+10}" fill="${i===3?'#0058c6':'#20344b'}" text-anchor="middle" font-size="${i===3?42:25}" font-weight="600">${i+1}</text>
  ${i===3?`<g class="inside">${path('M1338 454l111-50 118 53 73-33','room-path',0,960)}
  <circle cx="1338" cy="454" r="8" fill="white"/>${use('pin',1611,355,58,73)}</g>`:''}</g>`
  })}</g>`;
-const routes=[
- heroArt,
- ()=>path('M0 862H634Q654 862 669 847L785 731Q800 716 822 716H1120','route',100,1250)+node(923,716,1000),
- maze,
- ()=>path('M-20 601H1940','route',0,1150)+[390,960,1530].map((x,i)=>node(x,601,220+i*315,16)).join(''),
- pipeline, people,
- ()=>path('M1035 1100 1351 889Q1370 876 1400 876H1675Q1695 876 1666 865L1532 822','route',450,1100)+node(1532,822,1450,9),
- ()=>path('M140 647H1780','route',120,1150)+node(140,647,100,8)+node(1780,647,1180,8),
- tasks,
- ()=>path('M760 1110 1350 455Q1395 405 1460 405H1950','route',200,1100),
- ()=>path('M960 0V915','route',80,800)+node(960,350,380),
- road,network,
- ()=>repeat(4,i=>path(`M825 ${385+i*149}h115m-16-16 16 16-16 16`,'route',180+i*160,580)),
- floors,
- ()=>path('M-20 603H195C350 603 334 481 232 529S253 707 404 630 503 478 413 514 406 687 522 646 746 475 597 508 616 676 801 610Q834 598 918 598H1740','route',140,1520)+node(1740,598,1470,17),
- ()=>path('M680 1090 965 805Q985 785 985 758V651Q985 620 1007 598L1040 565Q1064 541 1095 541H1235','route',100,1150)+node(1144,541,1090,17)
-];
+
+$('#trip').innerHTML=path(heroPath)+node(852,878,0,18)+use('pin',1457,232,140,177);
+$('.stack').innerHTML=floors();
+const mark='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>';
+$('h1').insertAdjacentHTML('afterbegin',mark);
+const itinerary='M-10 780L110 692Q140 670 140 640V520Q140 481 171 460L750 90 1400 620 1644 717Q1680 731 1703 714L1819 628Q1843 610 1843 577V390';
+$('.cover').insertAdjacentHTML('afterbegin',`<svg class="cover-lines" viewBox="0 0 1920 1080" aria-hidden="true">
+ <defs><clipPath id="sides"><path d="M0 0H224V1080H0Z M1696 0H1920V1080H1696Z"/></clipPath></defs>
+ <g clip-path="url(#sides)">${path(itinerary,'rail')}${path(itinerary,'travel')}${node(140,640,0,17)}${node(1843,390,0,15)}${use('pin',1795,245,96,124)}</g></svg>`);
 slides.forEach((s,i)=>{
  s.id='slide-'+(i+1);
- s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 1920 1080" class="art" aria-hidden="true">${routes[i]()}</svg>
- <header><div>${'<svg><use href="#mark"/></svg>'}Find your way</div><div class="page">${num(i+1)}<span>/</span><em>17</em><i style="--progress:${(i+1)/17*100}%"></i></div></header>`);
+ if(i)s.insertAdjacentHTML('afterbegin',`<div class="brand">${mark}Навигатор СтГАУ</div>`);
+ const progress=i/(slides.length-1);
+ s.insertAdjacentHTML('beforeend',`<footer><i style="--pct:${progress*100}%;--at:${progress*514}px"></i>${num(i+1)} / ${num(slides.length)}</footer>`);
 });
 $$('.links').forEach(w=>w.innerHTML=`<a href="https://gl0kkii.github.io/stgau-navigator/app.html" target="_blank" rel="noopener">Открыть сайт ${icon('out')}</a>
 <a href="https://t.me/stgau_navigation_bot" target="_blank" rel="noopener">${icon('plane')} Telegram-бот</a>`);
@@ -109,10 +64,10 @@ $$('[data-icon]').forEach(el=>{
  el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon));
  if(el.title) el.setAttribute('aria-label',el.title);
 });
-$$('.comparison li').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',i<3?icon('check'):'<i></i>'));
-$$('.stagger').forEach(group=>[...group.children].forEach((el,i)=>el.style.setProperty('--i',i)));
+
+$$('section a').forEach(el=>{el.target='_blank';el.rel='noopener noreferrer'});
 // One-point perspective. All the floor seams converge behind the student.
-$('.hall').innerHTML=`<svg width="1920" height="1080" viewBox="0 0 1920 1080">
+$('.hall').innerHTML=`<svg width="100%" height="100%" viewBox="975 0 945 1080" preserveAspectRatio="xMidYMid slice">
 <defs>
  <radialGradient id="depth" cx=".766" cy=".54" r=".55"><stop stop-color="#f6feff"/><stop offset=".14" stop-color="#91d0ff"/><stop offset=".4" stop-color="#155bb8"/><stop offset=".78" stop-color="#061836"/><stop offset="1" stop-color="#060a13"/></radialGradient>
  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#d9f9ff"/><stop offset=".37" stop-color="#368cf4"/><stop offset="1" stop-color="#082453"/></linearGradient>

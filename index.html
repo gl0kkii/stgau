@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
-<meta name="theme-color" content="#08090c">
-<title>Навигатор СтГАУ · FIND YOUR WAY</title>
+<meta name="theme-color" content="#f5f8fc">
+<title>Навигатор СтГАУ</title>
 <link rel="preload" href="assets/campus.png" as="image">
-<link rel="stylesheet" href="styles.css?v=3">
-<script defer src="graphics.js?v=3"></script>
-<script defer src="animations.js"></script>
-<script defer src="app.js?v=4"></script>
+<link rel="stylesheet" href="styles.css?v=14">
+<script defer src="graphics.js?v=14"></script>
+<script defer src="animations.js?v=14"></script>
+<script defer src="app.js?v=14"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,173 +24,195 @@
 </defs>
 </svg>
 <main id="deck" aria-label="Навигатор СтГАУ">
-<section class="hero" data-title="Навигатор СтГАУ">
- <div class="city"></div><div class="grid"></div>
- <div class="copy">
-  <h1><span>Навигатор</span><span class="sky">СтГАУ</span></h1>
-  <p>Telegram-бот и сайт для поиска<br>аудиторий и маршрутов</p>
- </div>
- <div class="credit">Социальный проект «Обучение служением»</div>
- <div class="compass" aria-hidden="true">N<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" stroke="white" opacity=".5" stroke-dasharray="1 5.283" stroke-width="5" fill="none"/><path d="M40 11 49 47 40 42 31 47Z" fill="#eee"/><path d="M40 69 49 47 40 42 31 47Z" fill="#596478"/></svg></div>
+<section class="cover" data-title="Навигатор СтГАУ">
+ <h2>Ставропольский государственный аграрный университет</h2>
+ <div class="frame"><div class="title-sheet">
+  <h1>Навигатор СтГАУ</h1>
+  <p>Сайт и Telegram-бот для поиска аудиторий и маршрутов</p>
+  <p class="period">Ставрополь &nbsp;·&nbsp; Плановый срок реализации — с 1 октября по 1 декабря 2026 года</p>
+  <h3>Команда проекта</h3>
+  <div class="portraits">
+   <figure><img src="assets/speransky.jpg" alt="Даниил Сперанский"><figcaption>Даниил Сперанский</figcaption></figure>
+   <figure><img src="assets/author.jpg" alt="Георгий Пищев"><figcaption>Георгий Пищев</figcaption></figure>
+   <figure><img src="assets/nikonov.jpg" alt="Данил Никонов"><figcaption>Данил Никонов</figcaption></figure>
+  </div>
+ </div></div>
 </section>
-<section class="author" data-title="Автор проекта">
- <div class="grid"></div>
- <figure><img src="assets/author.jpg" alt="Георгий Пищев"></figure>
- <div class="copy"><div class="topic">Автор проекта</div>
- <h2><span>Георгий</span><span>Пищев</span></h2>
- <p>Автор проекта «Навигатор СтГАУ»</p></div>
+<section class="situation" data-title="Анализ ситуации">
+ <h2>Анализ ситуации</h2>
+ <div class="sheet split">
+  <div>
+   <h3>У подразделений СтГАУ<br>как минимум <em>8 адресов</em></h3>
+   <p>В расписании студент видит код подразделения и номер кабинета. Например, «НК 415» или «ЭиФ 143».</p>
+   <p>Планируем охватить 11 подразделений. Мы уже собрали данные о 215 кабинетах и уточняем адрес корпуса «ДП».</p>
+   <small>Источник — рабочая тетрадь проекта «Навигатор СтГАУ», разделы 1–2.</small>
+  </div>
+  <figure class="map"><div><img src="assets/campus.png" alt="Условная иллюстрация кампуса"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="trip"></svg></div><figcaption>Условная схема перехода между корпусами</figcaption></figure>
+ </div>
 </section>
 <section class="problem" data-title="Проблема">
- <div class="city"></div>
- <div class="copy"><h2><span>Найти аудиторию</span><span>сложнее, чем кажется</span></h2>
- <div class="big"><b class="sky">8+</b> адресов</div>
- <p>У подразделений СтГАУ как минимум восемь адресов. Код в расписании не подскажет, в какой корпус идти и на какой этаж подняться. Из-за поисков можно опоздать на пару.</p></div>
- <div class="schedule one">НК 415</div><div class="schedule two">ЭиФ 143</div>
- <footer>Источник — рабочая тетрадь проекта «Навигатор СтГАУ», разделы 1–2.</footer>
-</section>
-<section class="need" data-title="Запрос на навигацию">
- <h2><span>Первокурсник должен</span><span>понимать, куда идти</span></h2>
- <div class="steps stagger"><strong>Адрес</strong><strong>Этаж</strong><strong>Маршрут</strong></div>
- <p>Сотрудники СтГАУ и кураторы могут помочь<br>проверить навигатор и познакомить с ним новые группы.</p>
- <footer>Организацию-партнёра предстоит согласовать.</footer>
-</section>
-<section class="process" data-title="Разработка проекта">
- <div class="grid"></div>
- <h2>Разработка проекта</h2>
- <div class="pipeline stagger">
-  <article><h3>Данные</h3><p>Собрать номера аудиторий, коды подразделений, этажи и адреса. Обновлять данные в одном месте.</p></article>
-  <article><h3>Приложение</h3><p>Создать поиск и карточки аудиторий с переходом в карты.</p></article>
-  <article><h3>Проверка</h3><p>Собрать отзывы первокурсников, исправить неточности в данных и доработать интерфейс.</p></article>
+ <h2>Проблема</h2>
+ <div class="sheet">
+  <h3>Первокурсник хочет успеть на пару, но по записи<br>в расписании ему трудно найти аудиторию.</h3>
+  <div class="example">
+   <b>НК 415</b><div><h4>Какой корпус?</h4><p>Чтобы найти здание на карте, нужно расшифровать «НК» и узнать адрес.</p></div>
+   <div><h4>Какой этаж?</h4><p>Даже зная номер кабинета, студенту приходится искать нужный этаж и ориентиры внутри здания.</p></div>
+  </div>
+  <p>Ошибка в выборе корпуса отнимает время и может привести к опозданию.</p>
  </div>
 </section>
-<section class="partners" data-title="Партнёры проекта">
- <h2>Партнёры проекта</h2><div class="note">Роли требуют согласования</div>
- <div class="hub"><svg><use href="#mark"/></svg>Навигатор СтГАУ</div>
- <div class="roles stagger">
-  <button><strong>Сотрудники СтГАУ</strong>Распространить ссылку и принять проект для дальнейшего сопровождения.</button>
-  <button><strong>Кураторы и старосты</strong>Пригласить первокурсников на тестирование и сообщать о неточностях.</button>
-  <button><strong>Учебный отдел</strong>Сверить адреса, коды подразделений и сведения об аудиториях.</button>
+<section class="idea" data-title="Идея проекта">
+ <h2>Идея и краткая суть проекта</h2>
+ <div class="sheet">
+  <h3>Найти аудиторию по номеру из расписания</h3>
+  <p>Студент открывает сайт или Telegram-бота, вводит номер и сверяет код корпуса. В карточке он видит адрес, этаж и шаги маршрута.</p>
+  <div class="journey"><div>НК 415</div><div>Новый корпус</div><div>ул. Мира, 347, корп. 6</div><div>4-й этаж</div></div>
+  <p><strong>Гипотеза.</strong> Если первокурсник заранее узнает адрес и этаж, он быстрее найдёт кабинет и будет реже опаздывать. Это предстоит проверить.</p>
  </div>
 </section>
-<section class="students" data-title="Целевая аудитория">
- <div class="hall"></div>
- <div class="copy"><div class="topic">Основная аудитория</div>
- <h2>Первокурсники</h2>
- <p>Очная форма обучения СтГАУ</p>
- <div class="scenarios stagger">
- <div>Разобраться в расписании в первые недели</div>
- <div>Найти незнакомую аудиторию</div>
- <div>Перейти из одного корпуса в другой</div>
- <div>Найти столовую или буфет между парами</div>
- </div></div>
- <footer>Навигатор пригодится и другим студентам.</footer>
+<section class="partners" data-title="Стейкхолдеры проекта">
+ <h2>Стейкхолдеры проекта</h2>
+ <p class="lead">Участие сотрудников университета и распределение обязанностей требуют согласования.</p>
+ <table>
+  <colgroup><col style="width:25%"><col style="width:38%"><col></colgroup>
+  <thead><tr><th>Кто участвует</th><th>Роль в проекте</th><th>Что важно участнику</th></tr></thead>
+  <tbody>
+   <tr><th>Первокурсники</th><td>Пробуют найти аудиторию и отмечают непонятные шаги.</td><td>Самостоятельно добраться до нужного кабинета к началу пары.</td></tr>
+   <tr><th>Сотрудники СтГАУ</th><td>Могут распространить ссылку и принять проект на сопровождение.</td><td>Дать новому набору единый справочник по корпусам.</td></tr>
+   <tr><th>Кураторы и старосты</th><td>Могут пригласить группы на проверку и сообщать о неточностях.</td><td>Помочь студентам освоиться в первые недели учёбы.</td></tr>
+   <tr><th>Учебный отдел</th><td>Может сверить коды, адреса и сведения об аудиториях.</td><td>Следить за тем, чтобы данные о кабинетах совпадали с расписанием.</td></tr>
+  </tbody>
+ </table>
 </section>
-<section class="goal paper" data-title="Цель и гипотеза">
- <h2>Цель и гипотеза</h2><div class="note">По плану до 1 декабря 2026 года</div>
- <div class="metrics">
- <div><h3>Запустить навигатор в Telegram</h3><div><b data-count="215">215</b>кабинетов</div><div><b data-count="11">11</b>подразделений</div></div>
- <div><h3>Провести апробацию</h3><div><b data-count="100">100</b>первокурсников</div><div><b data-count="50">50</b>анкет обратной связи</div></div>
- </div>
- <p>Гипотеза проекта</p>
- <strong>С навигатором первокурсники смогут быстрее находить<br>аудитории и реже опаздывать на пары.</strong>
- <footer>Итоги апробации в рабочей тетради не приведены.</footer>
-</section>
-<section class="tasks" data-title="Задачи проекта">
- <div class="city"></div>
- <h2><span>Задачи</span><span>проекта</span></h2>
- <div class="stations stagger">
- <article><h3>Сбор данных</h3><p>Сверить корпуса, аудитории, этажи и адреса по расписанию и справочникам.</p></article>
- <article><h3>Разработка сервиса</h3><p>Реализовать поиск, маршруты, переходы в карты и офлайн-режим.</p></article>
- <article><h3>Интеграция Telegram</h3><p>Подключить запуск навигатора через бота @stgau_navigation_bot.</p></article>
- <article><h3>Проверка и передача</h3><p>Провести опрос, доработать приложение и передать материалы сотрудникам СтГАУ.</p></article>
- </div>
-</section>
-<section class="proto" data-title="Рабочий прототип">
- <div class="copy"><h2><span>Рабочий</span><span>прототип</span></h2>
- <div class="features stagger">
- <div data-icon="search">Поиск аудитории по номеру</div>
- <div data-icon="building">Корпус, этаж и шаги маршрута</div>
- <div data-icon="map">Яндекс Карты или Apple Maps</div>
- <div data-icon="food">Столовые и буфеты по корпусам</div>
- </div>
- <div class="links"></div></div>
- <div class="devices">
- <div class="phone main"><img src="assets/home.jpg" alt="Главная и подразделения"></div>
- <div class="phone cafe"><img src="assets/food.jpg" alt="Столовые и буфеты"></div>
- </div>
-</section>
-<section class="status" data-title="Что уже сделано">
- <h2>Что уже сделано</h2>
- <div class="comparison">
- <article><h3>Реализовано</h3>
- <ul class="stagger"><li>Собраны данные о 215 кабинетах</li><li>Разработаны сайт и Telegram-бот</li><li>Оптимизирована графика на Android</li></ul></article>
- <article><h3>Предстоит проверить</h3>
- <ul class="stagger"><li>Уточнить адрес корпуса «ДП»</li><li>Измерить время поиска аудитории</li><li>Проверить результаты апробации</li></ul></article>
- </div>
- <footer>В рабочей тетради нет данных о числе пользователей и результатах опроса.</footer>
-</section>
-<section class="timeline" data-title="Дорожная карта">
- <div class="grid"></div>
- <h2>Дорожная карта</h2><div class="note">План на 2026 год</div>
- <div class="dates stagger">
- <article><h3>1–15 октября</h3><p>Сбор данных об аудиториях и корпусах</p></article>
- <article><h3>15–31 октября</h3><p>Разработка сайта и Telegram-бота</p></article>
- <article><h3>1–15 ноября</h3><p>Опрос и пробное использование первокурсниками</p></article>
- <article><h3>16–25 ноября</h3><p>Доработка навигатора по отзывам</p></article>
- <article><h3>До 1 декабря</h3><p>Защита проекта и передача сотрудникам СтГАУ</p></article>
- </div>
-</section>
-<section class="resources" data-title="Ресурсы проекта">
- <h2>Ресурсы проекта</h2>
- <div class="nodes stagger">
- <article data-icon="server"><h3>Хостинг</h3><p>Бесплатные тарифы для сайта и бота.</p></article>
- <article data-icon="database"><h3>Сведения об аудиториях</h3><p>Расписание, сайт СтГАУ и 2ГИС.</p></article>
- <article data-icon="users"><h3>Участники проверки</h3><p>Первокурсники и кураторы групп.</p></article>
- <article data-icon="qr"><h3>Распространение</h3><p>Ссылка на Telegram-бота и QR-коды в корпусах после согласования.</p></article>
- </div>
-</section>
-<section class="risks paper" data-title="Риски и ограничения">
- <h2>Риски и ограничения</h2>
- <div class="rows stagger">
- <div><strong>Неточные адреса</strong><p>Сверять адреса с кураторами. Адрес корпуса «ДП» ещё уточняется.</p></div>
- <div><strong>Слабый интернет</strong><p>Использовать предусмотренный офлайн-режим.</p></div>
- <div><strong>Низкая осведомлённость</strong><p>Рассказать о сервисе через кураторов, старост и сотрудников СтГАУ.</p></div>
- <div><strong>Сбой хостинга</strong><p>Хранить резервную копию файлов для восстановления сервиса.</p></div>
- </div>
-</section>
-<section class="demo" data-title="Как найти НК 415">
- <div class="grid"></div>
- <div class="copy"><h2><span>Как найти</span><span class="sky">НК 415</span></h2>
- <ol><li>Откройте навигатор</li><li>Введите «415»</li><li>Выберите Новый корпус</li><li>Посмотрите маршрут</li></ol>
- <button id="restart" data-icon="replay">Повторить показ</button></div>
- <div class="phone interactive">
+<section class="demo" data-title="Проектное решение">
+ <h2>Проектное решение</h2>
+ <div class="sheet">
+  <div class="copy">
+   <h3>Как найти НК 415</h3>
+   <ol><li>Открыть сайт или Telegram-бота</li><li>Ввести номер «415»</li><li>Выбрать Новый корпус</li><li>Посмотреть адрес и этаж</li></ol>
+   <p>По номеру сервис находит кабинет в базе. Из карточки можно открыть адрес в Яндекс Картах или Apple Maps.</p>
+   <button id="restart" data-icon="replay">Повторить показ</button>
+  </div>
+  <div class="phone interactive">
  <div class="screen">
  <img src="assets/home.jpg" alt="Главная страница навигатора">
  <button class="query" data-icon="search" aria-label="Ввести 415"><span></span></button>
  <button class="match" aria-label="Выбрать Новый корпус"><img src="assets/results.jpg" alt="НК, кабинет 415"></button>
  <button class="card" aria-label="Показать маршрут на 4-м этаже"><img src="assets/room.jpg" alt="Карточка кабинета 415 и маршрут"></button>
  </div></div>
- <div class="floor-info"><h3>Кабинет 415 · 4-й этаж</h3><p>Новый корпус<br>ул. Мира, 347, корп. 6</p></div>
- <footer>Демонстрационная схема этажей. Планировка условная.</footer>
-</section>
-<section class="outcome paper" data-title="Ожидаемые результаты">
- <div class="topic">Ожидаемые результаты</div>
- <h2><span>Меньше времени на поиск.</span><span>Больше времени на учёбу.</span></h2>
- <div class="benefits stagger">
- <article><h3>Охват</h3><p>Привлечь к апробации не менее 100 первокурсников.</p></article>
- <article><h3>Время поиска</h3><p>Сравнить время поиска по ответам студентов до и после использования навигатора.</p></article>
- <article><h3>Продолжение проекта</h3><p>Передать материалы сотрудникам СтГАУ, чтобы кураторы могли делиться ссылкой с новым набором.</p></article>
+
+  <svg class="stack" viewBox="1180 135 695 735" aria-label="Условная схема шести этажей"></svg>
+  <div class="floor-info"><h3>Кабинет 415, 4-й этаж</h3><p>Новый корпус<br>ул. Мира, 347, корп. 6</p></div>
+  <small>Планировка этажей условная.</small>
  </div>
 </section>
-<section class="final" data-title="Финал">
- <div class="city"></div>
- <div class="copy"><h2><span>Теперь вы знаете,</span><span>куда идти</span></h2>
- <p>Спасибо за внимание</p><p>Готовы ответить на вопросы</p>
- <div class="links"></div></div>
- <a class="qr" href="https://gl0kkii.github.io/stgau-navigator/" target="_blank" rel="noopener"><img src="assets/qr.png" alt="Открыть навигатор по QR-коду"></a>
+<section class="analogs" data-title="Аналоги">
+ <h2>Аналоги</h2>
+ <p class="lead">Навигатор связывает код из расписания с адресом корпуса, этажом и номером кабинета.</p>
+ <table>
+  <colgroup><col style="width:21%"><col style="width:25%"><col style="width:27%"><col></colgroup>
+  <thead><tr><th>Название и ссылка</th><th>Преимущества</th><th>Ограничения для студента</th><th>Что можно использовать</th></tr></thead>
+  <tbody>
+   <tr><th><a href="https://lk2.stgau.ru/">Расписание СтГАУ</a></th><td>Указывает время занятия и аудиторию.</td><td>Сокращение в расписании нужно расшифровать.</td><td>Сохранить знакомые студенту коды подразделений.</td></tr>
+   <tr><th><a href="https://yandex.ru/maps/36/stavropol/">Яндекс Карты</a></th><td>Строят пеший маршрут до здания.</td><td>Сначала нужно определить адрес корпуса по коду.</td><td>Открывать маршрут из карточки кабинета.</td></tr>
+   <tr><th><a href="https://2gis.ru/stavropol">2ГИС</a></th><td>Помогает найти организацию и вход в здание.</td><td>Вход в здание ещё не подсказывает, где находится аудитория.</td><td>Сверять адреса и добавлять ориентиры для входа.</td></tr>
+   <tr><th><a href="https://maps.apple.com/">Apple Maps</a></th><td>Позволяет открыть адрес на iPhone.</td><td>Этаж и номер кабинета нужно уточнять отдельно.</td><td>Передавать адрес корпуса из навигатора в карты.</td></tr>
+  </tbody>
+ </table>
+</section>
+<section class="users" data-title="Пользователи">
+ <h2>Пользователи</h2>
+ <div class="profile">
+  <div class="persona"><div class="hall"></div><h3>Первый курс</h3><p>Первые недели учёбы в СтГАУ</p></div>
+  <table>
+   <colgroup><col style="width:33%"><col></colgroup>
+   <thead><tr><th>Вопрос</th><th>Портрет пользователя</th></tr></thead>
+   <tbody>
+    <tr><th>Кто он?</th><td>Первокурсник очной формы обучения СтГАУ.</td></tr>
+    <tr><th>Что ему нужно?</th><td>Найти аудиторию до начала пары и успеть перейти между корпусами.</td></tr>
+    <tr><th>Что мешает?</th><td>Незнакомые сокращения и несколько адресов университета.</td></tr>
+    <tr><th>Как ищет сейчас?</th><td>Может спросить у старосты или найти здание по адресу на карте.</td></tr>
+    <tr><th>Чем поможет сервис?</th><td>Покажет корпус, этаж и кабинет. Между парами поможет найти столовую или буфет.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+<section class="interview" data-title="Пользовательское интервью">
+ <h2>Пользовательское интервью</h2>
+ <div class="sheet">
+  <h3>Вопросы для первокурсников</h3>
+  <ol>
+   <li>Вспомните, как вы искали незнакомую аудиторию. С чего начали?</li>
+   <li>Как вы определили корпус и этаж? Что оказалось самым трудным?</li>
+   <li>Сколько времени занял поиск? Пришлось ли просить помощи?</li>
+   <li>Попробуйте найти НК 415 в навигаторе. Что было понятно, а что вызвало вопросы?</li>
+   <li>Какой подсказки вам не хватило по дороге до кабинета?</li>
+  </ol>
+  <p><strong>План проверки</strong> — сравнить время поиска с навигатором и без него, собрать не менее 50 анкет. Подтверждённых результатов опроса пока нет.</p>
+ </div>
+</section>
+<section class="market" data-title="Рынок">
+ <h2>Рынок</h2>
+ <p class="lead">Потенциальная аудитория навигатора в СтГАУ на 2026/27 учебный год</p>
+ <table>
+  <colgroup><col style="width:34%"><col></colgroup>
+  <thead><tr><th>Сегмент аудитории</th><th>Оценка для СтГАУ</th></tr></thead>
+  <tbody>
+   <tr><th>TAM<br>Все студенты СтГАУ</th><td><strong>Свыше 14 800 человек</strong> учились в университете на начало 2026/27 учебного года.</td></tr>
+   <tr><th>SAM<br>Новый набор</th><td><strong>4 800 первокурсников</strong> всех форм обучения. Это верхняя граница оценки. Проект в первую очередь рассчитан на очников.</td></tr>
+   <tr><th>SOM<br>План апробации</th><td><strong>Не менее 100 первокурсников.</strong> При 100 участниках это около 2,1 % нового набора (100 ÷ 4 800 × 100 %). Фактический охват ещё предстоит измерить.</td></tr>
+  </tbody>
+ </table>
+ <small>Численность студентов по данным <a href="https://stgau.ru/media/news/stgau-prinial-rekordnye-48-tysiaci-pervokursnikov">СтГАУ на 1 сентября 2026 года</a>.</small>
+</section>
+<section class="channels" data-title="Каналы продвижения">
+ <h2>Каналы продвижения</h2>
+ <div class="sheet">
+  <div class="distribution">
+   <h3>Как познакомить студентов с сервисом</h3>
+   <article><h4>Встречи с кураторами</h4><p>Предложить кураторам показать поиск на примере первой пары из расписания группы.</p></article>
+   <article><h4>Групповые чаты</h4><p>Попросить старост закрепить ссылку на сайт и бота, а после пробного поиска собрать замечания.</p></article>
+   <article><h4>QR-коды в корпусах</h4><p>После согласования разместить код у входов и рядом с расписанием, чтобы открыть навигатор на месте.</p></article>
+  </div>
+  <figure><img src="assets/home.jpg" alt="Главная страница навигатора"><img src="assets/food.jpg" alt="Столовые и буфеты"></figure>
+ </div>
+</section>
+<section class="canvas" data-title="Бизнес-модель Canvas">
+ <h2>Бизнес-модель Canvas</h2>
+ <div class="model">
+  <article><h4>Возможные партнёры</h4><p>Сотрудники СтГАУ, учебный отдел, кураторы и старосты.</p><p>Роли нужно согласовать.</p></article>
+  <article><h4>Основные задачи</h4><p>Сверять адреса, обновлять базу и проверять поиск.</p></article>
+  <article><h4>Ресурсы</h4><p>База кабинетов, расписание, сайт СтГАУ, 2ГИС и хостинг.</p></article>
+  <article><h4>Ценность для студента</h4><p>По записи из расписания можно узнать адрес корпуса и этаж, а затем открыть маршрут в картах.</p></article>
+  <article><h4>Обратная связь</h4><p>Интервью, анкеты и сообщения о неточностях через кураторов.</p></article>
+  <article><h4>Каналы</h4><p>Сайт, Telegram-бот, чаты групп и QR-коды в корпусах.</p></article>
+  <article><h4>Пользователи</h4><p>В первую очередь — первокурсники очной формы обучения.</p><p>Сервис также пригодится другим студентам.</p></article>
+  <article><h4>Затраты</h4><p>Время на разработку, проверку данных и поддержку. Для сайта и бота предусмотрены бесплатные тарифы.</p></article>
+  <article><h4>Финансирование</h4><p>Для студентов доступ бесплатный. Вузу можно предложить платную настройку и поддержку сервиса.</p></article>
+ </div>
+</section>
+<section class="business" data-title="Коммерческая модель">
+ <h2>Коммерческая модель</h2>
+ <div class="sheet">
+  <h3>Студенты пользуются навигатором бесплатно</h3>
+  <p>Потенциальный заказчик — вуз. Предлагаем настроить навигатор под его корпуса, загрузить данные об аудиториях и обновлять их в течение семестра.</p>
+  <div class="economics">
+   <div><h4>Цена для одного вуза</h4><b>30 000 ₽</b><span>за семестр</span></div>
+   <div data-op="−"><h4>Затраты на работу</h4><b>20 000 ₽</b><span>20 часов по 1 000 ₽</span></div>
+   <div data-op="="><h4>Остаток после оплаты труда</h4><b>10 000 ₽</b><span>до налогов и других расходов</span></div>
+  </div>
+  <small>Пример расчёта для одного вуза. Цена, ставка и трудозатраты условные. Данных о продажах нет.</small>
+ </div>
+</section>
+<section class="finish" data-title="Завершение">
+ <h2>Завершение</h2>
+ <div class="sheet">
+  <div><h3>Спасибо за внимание!</h3><p>Попробуйте найти аудиторию<br>из своего расписания.</p><div class="links"></div></div>
+  <a class="qr" href="https://gl0kkii.github.io/stgau-navigator/"><img src="assets/qr.png" alt="Открыть навигатор по QR-коду"></a>
+ </div>
 </section>
 </main>
-<svg viewBox="0 0 1920 1080" id="bridge" aria-hidden="true"><path class="route"/></svg>
+
 <nav id="controls" aria-label="Управление презентацией">
 <button data-action="prev" data-icon="left" title="Назад (←)"></button>
 <button data-action="next" data-icon="right" title="Вперёд (→)"></button>

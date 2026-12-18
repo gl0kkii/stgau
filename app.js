@@ -55,7 +55,7 @@ slides.forEach((s,i)=>{
  s.inert=true;
  const b=document.createElement('button');
  b.textContent=num(i+1)+'  '+s.dataset.title;
- b.style.setProperty('--preview',`url("assets/preview/${num(i+1)}.jpg?v=4")`);
+ b.style.setProperty('--preview',`url("assets/preview/${num(i+1)}.jpg?v=14")`);
  b.onclick=()=>go(i);
  $('#thumbs').append(b);
 });
@@ -74,18 +74,6 @@ $$('.screen button').forEach((el,i)=>el.onclick=()=>{
  startDemo([5,6,demoStep===10?0:8][i],true);
 });
 $('.screen>img').onclick=()=>{if(demoStep===0){cancelScene();startDemo(1,true)}};
-const partners=$('.partners');
-function selectRole(index){
- partners.classList.toggle('engaged',index>=0);
- ['.roles button','.edge'].forEach(sel=>$$(sel,partners).forEach((el,i)=>{
-  el.classList.toggle('selected',i===index);
-  if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(i===index));
- }));
-}
-$$('.roles button').forEach((b,i)=>{
- b.onclick=()=>selectRole(b.classList.contains('selected')?-1:i);
-});
-partners.onclick=e=>{if(!e.target.closest('button'))selectRole(-1)};
 addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  const key=e.key.toLowerCase(),code=e.code;
@@ -94,7 +82,7 @@ addEventListener('keydown',e=>{
   const choices=$$('#thumbs button'),i=choices.indexOf(document.activeElement);
   const cols=getComputedStyle($('#thumbs')).gridTemplateColumns.split(' ').length;
   const by={arrowleft:-1,arrowright:1,arrowdown:cols,arrowup:-cols}[key];
-  if(by){e.preventDefault();choices[Math.max(0,Math.min(16,i+by))].focus()}
+  if(by){e.preventDefault();choices[Math.max(0,Math.min(slides.length-1,i+by))].focus()}
   return;
  }
  if(key==='escape'){
