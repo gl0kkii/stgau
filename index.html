@@ -7,10 +7,11 @@
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#f5f8fc">
 <title>Навигатор СтГАУ</title>
-<link rel="preload" href="assets/campus.png" as="image">
-<link rel="stylesheet" href="styles.css?v=14a">
+<link rel="preload" href="assets/campus-compact.webp" as="image" media="(max-width: 1152px)" fetchpriority="high">
+<link rel="preload" href="assets/campus-large.webp" as="image" media="(min-width: 1153px)" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=14b">
 <script defer src="graphics.js?v=14"></script>
-<script defer src="animations.js?v=14"></script>
+<script defer src="animations.js?v=14b"></script>
 <script defer src="app.js?v=14"></script>
 </head>
 <body>
@@ -32,9 +33,9 @@
   <p class="period">Ставрополь &nbsp;·&nbsp; Плановый срок реализации — с 1 октября по 1 декабря 2026 года</p>
   <h3>Команда проекта</h3>
   <div class="portraits">
-   <figure><img src="assets/speransky.jpg" alt="Даниил Сперанский"><figcaption>Даниил Сперанский</figcaption></figure>
-   <figure><img src="assets/author.jpg" alt="Георгий Пищев"><figcaption>Георгий Пищев</figcaption></figure>
-   <figure><img src="assets/nikonov.jpg" alt="Данил Никонов"><figcaption>Данил Никонов</figcaption></figure>
+   <figure><img src="assets/speransky.webp" alt="Даниил Сперанский"><figcaption>Даниил Сперанский</figcaption></figure>
+   <figure><img src="assets/author.webp" alt="Георгий Пищев"><figcaption>Георгий Пищев</figcaption></figure>
+   <figure><img src="assets/nikonov.webp" alt="Данил Никонов"><figcaption>Данил Никонов</figcaption></figure>
   </div>
  </div></div>
 </section>
@@ -47,7 +48,7 @@
    <p>Планируем охватить 11 подразделений. Мы уже собрали данные о 215 кабинетах и уточняем адрес корпуса «ДП».</p>
    <small>Источник — рабочая тетрадь проекта «Навигатор СтГАУ», разделы 1–2.</small>
   </div>
-  <figure class="map"><div><img src="assets/campus.png" alt="Условная иллюстрация кампуса"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="trip"></svg></div><figcaption>Условная схема перехода между корпусами</figcaption></figure>
+  <figure class="map"><div><picture><source media="(max-width: 1152px)" srcset="assets/campus-compact.webp"><img src="assets/campus-large.webp" fetchpriority="high" alt="Условная иллюстрация кампуса"></picture><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="trip"></svg></div><figcaption>Условная схема перехода между корпусами</figcaption></figure>
  </div>
 </section>
 <section class="problem" data-title="Проблема">

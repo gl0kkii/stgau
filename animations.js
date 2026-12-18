@@ -36,9 +36,9 @@ function enter(s,index,old){
  play(s,appear,460,0,'ease-in-out');
  play($('h2',s),reveal,620,35);
  play($('.sheet,.frame',s),[{transform:'translateY(25px)'},{transform:'none'}],720);
- const groups=$$('.portraits figure,.sheet h3,.sheet>p,.sheet>small,.example>*,.economics>div,.journey>div,.map,.lead,tbody tr,.model article,.distribution article,.interview li,.qr,.copy,.phone,.persona',s);
+ const groups=$$('.portraits figure,.sheet h3,.sheet>p,.sheet>small,.example>*,.economics>div,.journey>div,.lead,tbody tr,.model article,.distribution article,.interview li,.qr,.copy,.phone,.persona',s);
  groups.forEach((el,i)=>{
-  const frames=el.matches('.portraits figure,.persona,.map')?
+  const frames=el.matches('.portraits figure,.persona')?
    [{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}]:
    el.matches('.phone')?appear:rise;
   play(el,frames,640,100+i*85);
@@ -55,8 +55,8 @@ function enter(s,index,old){
  play($('.travel',s),draw,1600,0,'linear');
  play($('.cover-lines use',s),appear,350,1370);
  play($('h1',s),rise,750,140);
- play($('#trip .route',s),draw,1250,350,glide);
- play($('#trip use',s),appear,420,1300);
+ play($('#trip .route',s),draw,580,35,glide);
+ play($('#trip use',s),appear,220,470);
 }
 const demoTimes=[730,420,145,145,420,830,340,750,730,1050];
 function startDemo(from=0,manual=false){
